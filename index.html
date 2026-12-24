@@ -36,18 +36,19 @@
       <nav class="occasions" aria-label="Occasion">
         <button type="button" data-occasion="wedding">Wedding</button>
         <button type="button" data-occasion="ramadan">Ramadan</button>
-        <button type="button" disabled>Corporate</button>
-        <button type="button" disabled>Majlis</button>
+        <button type="button" data-occasion="corporate">Corporate</button>
+        <button type="button" data-occasion="majlis">Majlis</button>
       </nav>
 
       <div class="block">
         <h2>Guests</h2>
         <div class="count">
           <button type="button" class="round" data-add="-10" aria-label="10 fewer">−</button>
-          <input id="guests" inputmode="numeric" aria-label="Number of guests">
+          <input id="guests" inputmode="numeric" enterkeyhint="done" autocomplete="off" aria-label="Number of guests" aria-describedby="range">
           <button type="button" class="round" data-add="10" aria-label="10 more">+</button>
         </div>
         <input id="slider" type="range" min="50" max="1500" step="10" aria-label="Number of guests">
+        <small id="range" class="range"></small>
       </div>
 
       <div class="block">

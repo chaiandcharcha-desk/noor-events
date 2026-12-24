@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createBursts, createWedding, createCannon, createPalms } from './sets.js';
+import { createCorporate, createMajlis } from './halls.js';
 
 export function createHall(box) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -144,23 +145,46 @@ export function createHall(box) {
     [instances(ball(0.21), mat(0xc08a66), MAX_T * 10), 10, i => { const [x, z] = around(10, 1.56, i); return [x, 1.6, z]; }],
   ];
   const bodies = parts[5][0];
+  // ഏത് ഹാളിൽ ഏത് ഭാഗം: part = [mesh, എണ്ണം, സ്ഥലം, level, ഹാളുകൾ]
+  const SEATED = ['wedding', 'ramadan', 'corporate'];
+  for (const p of parts) p.push(0, SEATED);
+  const tableCloth = mat(0xf4ecdc);
+  parts[0][0].material = tableCloth;
+  // majlis: താഴ്ന്ന മേശ, വട്ടത്തളികയിൽ ഭക്ഷണം, നിലത്തെ തലയണ
+  const low = (geo, material, per, at) => parts.push([instances(geo, material, MAX_T * per), per, at, 0, ['majlis']]);
+  low(cyl(1.15, 1.15, 0.22, 24), wood, 1, () => [0, 0.24, 0]);
+  low(cyl(0.75, 0.75, 0.08, 24), brass, 1, () => [0, 0.4, 0]);
+  low(new THREE.SphereGeometry(0.46, 18, 8, 0, Math.PI * 2, 0, Math.PI / 2), mat(0xf0c96a), 1, () => [0, 0.43, 0]);
+  low(cyl(0.08, 0.06, 0.16, 8), mat(0xffffff), 6, i => { const [x, z] = around(6, 0.92, i); return [x, 0.43, z]; });
+  low(cube(0.75, 0.22, 0.75), red, 8, i => { const [x, z] = around(8, 1.75, i); return [x, 0.12, z]; });
+  const sitting = instances(new THREE.CapsuleGeometry(0.29, 0.34, 4, 10), mat(0xffffff), MAX_T * 8);
+  parts.push([sitting, 8, i => { const [x, z] = around(8, 1.72, i); return [x, 0.66, z]; }, 0, ['majlis']]);
+  low(ball(0.21), mat(0xc08a66), 8, i => { const [x, z] = around(8, 1.68, i); return [x, 1.24, z]; });
   const robes = [0xf2efe8, 0x23202e, 0x2f6e73, 0x8e1f3a, 0xd9c7a3].map(c => new THREE.Color(c));
-  for (let i = 0; i < MAX_T * 10; i++) bodies.setColorAt(i, robes[(i * 7 + Math.floor(i / 10)) % robes.length]);
+  const suits = [0x3a5a9a, 0xe8e6e0, 0x6a7690, 0xc9d6f2, 0x8a3a58].map(c => new THREE.Color(c));
+  function dress(occasion) {
+    const set = occasion === 'corporate' ? suits : robes;
+    for (const [m, per] of [[bodies, 10], [sitting, 8]]) {
+      for (let i = 0; i < MAX_T * per; i++) m.setColorAt(i, set[(i * 7 + Math.floor(i / per)) % set.length]);
+      m.instanceColor.needsUpdate = true;
+    }
+  }
   // table service: ഓരോ ടേബിളിലും വിഭവങ്ങൾ
   const served = instances(new THREE.SphereGeometry(0.2, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), steel, MAX_T * 3);
 
   // ---------- PREMIUM അലങ്കാരം ----------
   // decor[1..6]: ഓരോ level-ഉം 0-ൽ നിന്ന് 1-ലേക്ക് മെല്ലെ വളരുന്നു
   const decor = [0, 0, 0, 0, 0, 0, 0];
-  const add = (need, geo, material, per, at) => parts.push([instances(geo, material, MAX_T * per), per, at, need]);
+  const add = (need, geo, material, per, at, on = SEATED) => parts.push([instances(geo, material, MAX_T * per), per, at, need, on]);
   const candleAt = (y, i) => { const [x, z] = around(3, 0.62, i, 2.5); return [x, y, z]; };
   add(1, cyl(0.05, 0.05, 0.42, 8), mat(0xfff4dc), 3, i => candleAt(1.07, i));          // മെഴുകുതിരി
   add(1, ball(0.09), glowing(0xffb03a, 2.2), 3, i => candleAt(1.36, i));
   add(2, new THREE.TorusGeometry(1.08, 0.07, 8, 32).rotateX(Math.PI / 2), gold, 1, () => [0, 0.86, 0]);
   add(2, cube(0.5, 0.75, 0.1), gold, 10, i => { const [x, z] = around(10, 1.95, i); return [x, 0.95, z]; });
-  add(3, cyl(0.04, 0.12, 1.5, 10), gold, 1, () => [0, 1.6, 0]);                          // പൂത്തണ്ട്
+  const FLORAL = ['wedding', 'ramadan'];
+  add(3, cyl(0.04, 0.12, 1.5, 10), gold, 1, () => [0, 1.6, 0], FLORAL);                  // പൂത്തണ്ട്
   const bloom = i => { const [x, z] = around(8, 0.34, i); return i === 8 ? [0, 2.62, 0] : [x, 2.4 + (i % 2) * 0.12, z]; };
-  add(3, ball(0.2), mat(0xffe3ea, { emissive: 0x553038 }), 9, bloom);
+  add(3, ball(0.2), mat(0xffe3ea, { emissive: 0x553038 }), 9, bloom, FLORAL);
 
   function group() {
     const g = new THREE.Group();
@@ -229,9 +253,10 @@ export function createHall(box) {
   const dummy = new THREE.Object3D();
   let servedScale = 0;
   function placeAll() {
-    for (const [m, per, at, need = 0] of parts) {
-      const d = need ? decor[need] : 1; // premium അലങ്കാരം: 0 → 1
+    for (const [m, per, at, need, on] of parts) {
+      const d = !on.includes(state.occasion) ? 0 : need ? decor[need] : 1; // premium അലങ്കാരം: 0 → 1
       m.visible = d > 0.02;
+      if (!m.visible) continue;
       tables.forEach((t, k) => {
         for (let i = 0; i < per; i++) {
           const [x, y, z] = at(i);
@@ -247,7 +272,7 @@ export function createHall(box) {
     tables.forEach((t, k) => {
       for (let i = 0; i < 3; i++) {
         const [x, z] = around(3, 0.68, i, 1.6);
-        dummy.position.set(t.x + x, 0.9, t.z + z);
+        dummy.position.set(t.x + x, state.occasion === 'majlis' ? 0.44 : 0.9, t.z + z);
         dummy.scale.setScalar(Math.max(t.s * servedScale, 0.001));
         dummy.updateMatrix();
         served.setMatrixAt(k * 3 + i, dummy.matrix);
@@ -375,25 +400,30 @@ export function createHall(box) {
   const wedding = createWedding(kit, bursts);
   const cannon = createCannon(kit, bursts);
   const palms = createPalms(kit);
+  const corporate = createCorporate(kit, bursts);
+  const majlis = createMajlis(kit, bursts);
+  const sets = { corporate, majlis };
 
   // ---------- ഹാളിന്റെ അളവുകൾ (state അനുസരിച്ച്) ----------
   let far = false, W = 20, D = 16, cols = 4, rows = 3, state = null, firstTime = true;
   const GAP = 4.6;
 
   function layout(n) {
-    const bride = state.occasion === 'wedding';
-    const aisle = bride ? 3.4 : 0; // നടുവിൽ നടവഴിക്ക് സ്ഥലം
+    const occ = state.occasion;
+    const bride = occ === 'wedding';
+    const aisle = { wedding: 3.4, corporate: 2.4, majlis: 2.2, ramadan: 0 }[occ]; // നടുവിൽ നടവഴിക്ക് സ്ഥലം
+    const staged = aisle > 0; // പിന്നിൽ stage / ഇരിപ്പിടം വേണ്ട ഹാളുകൾ
     cols = Math.ceil(Math.sqrt(n * 1.5));
-    if (bride) cols += cols % 2;
+    if (staged) cols += cols % 2;
     rows = Math.ceil(n / cols);
     W = cols * GAP + aisle * 2 + 13; // വശങ്ങളിൽ buffet-നും stations-നും സ്ഥലം
-    D = Math.max(rows * GAP + (bride ? 18 : 8), bride ? 34 : 24);
+    D = Math.max(rows * GAP + (staged ? 18 : 8), staged ? 34 : 24);
     const before = tables.length;
     tables.length = Math.min(before, n);
     for (let k = 0; k < n; k++) {
       const col = k % cols;
-      const x = (col - (cols - 1) / 2) * GAP + (bride ? (col < cols / 2 ? -aisle : aisle) : 0);
-      const z = (Math.floor(k / cols) - (rows - 1) / 2) * GAP + (bride ? 3 : 0);
+      const x = (col - (cols - 1) / 2) * GAP + (staged ? (col < cols / 2 ? -aisle : aisle) : 0);
+      const z = (Math.floor(k / cols) - (rows - 1) / 2) * GAP + (staged ? 3 : 0);
       if (!tables[k]) tables[k] = { x, z, s: 0, wait: Math.min((k - before) * 0.04, 1) };
       Object.assign(tables[k], { tx: x, tz: z });
     }
@@ -424,9 +454,13 @@ export function createHall(box) {
     cannon.layout(W, D);
     palms.layout(W, D);
     wedding.root.visible = bride;
-    cannon.root.visible = !bride;
-    wall.visible = !bride;
-    for (const l of lanterns) l.visible = !bride || state.heritage;
+    cannon.root.visible = wall.visible = occ === 'ramadan';
+    for (const [id, set] of Object.entries(sets)) {
+      set.root.visible = occ === id;
+      set.layout(W, D);
+    }
+    palms.show(occ !== 'corporate');
+    for (const l of lanterns) l.visible = occ === 'ramadan' || occ === 'majlis' || (bride && state.heritage);
 
     const right = W / 2 - 3;
     stations.gahwa.position.set(right, 0, -D / 2 + 3);
@@ -451,7 +485,7 @@ export function createHall(box) {
   function home() {
     const d = fit();
     const front = far ? 1 : 0; // മുന്നിൽ പരവതാനിയും ജലധാരയും ഉണ്ടെങ്കിൽ പിന്നോട്ട് നീങ്ങുന്നു
-    const side = state.occasion === 'wedding' ? 0.16 : 0.32;
+    const side = state.occasion === 'ramadan' ? 0.32 : 0.16;
     fly(d * (side + front * 0.06), d * (0.42 + front * 0.12), d * (0.85 + front * 0.22), 0, 3.5 - front * 2, front * 5);
   }
   // പുതിയ station ഒന്ന് അടുത്ത് കാണിച്ചിട്ട്, ഹാൾ മുഴുവനിലേക്ക് തിരിച്ചുവരുന്നു
@@ -481,8 +515,12 @@ export function createHall(box) {
     clearTimeout(back);
     clearTimeout(idle);
     controls.autoRotate = false;
-    if (state.occasion === 'wedding') show_ = { ...wedding.entrance(), age: 0 };
-    else {
+    if (state.occasion === 'wedding') {
+      const e = wedding.entrance();
+      show_ = { seconds: e.seconds, age: 0, view: () => [7, 7, e.at() + 15, 0, 2.5, e.at() - 4] };
+    } else if (sets[state.occasion]) {
+      show_ = { ...sets[state.occasion].moment(), age: 0 };
+    } else {
       const d = fit();
       fly(W / 2 - 14, 9, D / 2 + 20, W / 2 - 1, 4, D / 2 - 4); // പീരങ്കിയിലേക്ക്
       setTimeout(() => cannon.fire(), 900);
@@ -504,7 +542,7 @@ export function createHall(box) {
     const switched = !state || state.occasion !== next.occasion;
     const resized = switched || tables.length !== n || state.heritage !== next.heritage;
     state = { ...next, extras: new Set(next.extras) };
-    if (switched) show_ = null;
+    if (switched) { show_ = null; dress(next.occasion); }
     if (resized) {
       layout(n);
       if (firstTime) {
@@ -529,6 +567,20 @@ export function createHall(box) {
       iftar:  { sky: 0xd98a8f, hemi: 0xffd9c9, moon: 0xffc9a0, stars: 0.15, warm: 220, power: 1.7 },
       ghabga: { sky: 0x190d22, hemi: 0xc59ad0, moon: 0xffd9e6, stars: 1, warm: 380, power: 1.4 },
     },
+    corporate: {
+      iftar:  { sky: 0x3f6ea8, hemi: 0xdbe9ff, moon: 0xfff0d8, stars: 0.05, warm: 180, power: 2 },
+      ghabga: { sky: 0x070b1c, hemi: 0xaebcff, moon: 0xdde8ff, stars: 0.8, warm: 380, power: 2 },
+    },
+    majlis: {
+      iftar:  { sky: 0xd08a4e, hemi: 0xffd6a0, moon: 0xffb066, stars: 0.1, warm: 260, power: 1.7 },
+      ghabga: { sky: 0x141029, hemi: 0xb08a80, moon: 0xbfd0ff, stars: 1, warm: 440, power: 1.3 },
+    },
+  };
+  const colours = { // [തറവിരി: സാധാരണ, premium, royal], മേശവിരി
+    wedding: { rug: [0x3d2a3a, 0x55283f, 0x6b1a38], table: 0xf4ecdc },
+    ramadan: { rug: [0x3b2444, 0x5a1838, 0x6e0f2c], table: 0xf4ecdc },
+    corporate: { rug: [0x343b5c, 0x2f417a, 0x35348a], table: 0xf2f5ff },
+    majlis: { rug: [0x5a2a22, 0x6e1f22, 0x7c1a24], table: 0xf4ecdc },
   };
   scene.background = new THREE.Color(looks.ramadan.ghabga.sky);
   scene.fog = new THREE.Fog(looks.ramadan.ghabga.sky, 90, 320);
@@ -559,9 +611,9 @@ export function createHall(box) {
     const level = state.level;
     for (let i = 1; i <= 6; i++) decor[i] = ease(decor[i], level >= i ? 1 : 0, dt, 3);
     const show = (g, d) => { g.visible = d > 0.02; g.scale.setScalar(Math.max(d, 0.001)); };
-    fairy.visible = decor[3] > 0.02;
+    fairy.visible = decor[3] > 0.02 && state.occasion !== 'corporate';
     fairyMat.opacity = decor[3] * (0.85 + Math.sin(t * 3) * 0.15);
-    for (const g of chandeliers) show(g, decor[4]);
+    for (const g of chandeliers) show(g, state.occasion === 'corporate' ? 0 : decor[4]);
     trim.visible = decor[4] > 0.5 && state.occasion === 'ramadan';
     entrance.visible = decor[5] > 0.02 && state.occasion === 'ramadan';
     entrance.scale.z = Math.max(decor[5], 0.001); // പരവതാനി വിരിയുന്നു
@@ -573,18 +625,17 @@ export function createHall(box) {
     }
     goldDust.position.y = -((t * 0.8) % 4);
     goldDust.material.opacity = decor[6];
-    const rugs = state.occasion === 'wedding' ? [0x3d2a3a, 0x55283f, 0x6b1a38] : [0x3b2444, 0x5a1838, 0x6e0f2c];
-    rug.material.color.lerp(tmp.set(rugs[level >= 5 ? 2 : level >= 3 ? 1 : 0]), 0.04);
+    const paint = colours[state.occasion];
+    rug.material.color.lerp(tmp.set(paint.rug[level >= 5 ? 2 : level >= 3 ? 1 : 0]), 0.04);
+    tableCloth.color.lerp(tmp.set(paint.table), 0.08);
+    sets[state.occasion]?.animate(t, dt, state);
     if (wedding.root.visible) wedding.animate(t, dt, state);
     cannon.animate(dt);
     palms.animate(t);
     bursts.animate(dt);
     if (show_) { // Grand entrance: camera വധൂവരന്മാരെ പിന്തുടരുന്നു
       show_.age += dt;
-      const z = show_.at();
-      goal.pos.set(7, 7, z + 15);
-      goal.at.set(0, 2.5, z - 4);
-      goal.on = true;
+      fly(...show_.view());
       if (show_.age > show_.seconds + 2.5) { show_ = null; home(); rest(); }
     }
     placeAll();

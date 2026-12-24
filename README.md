@@ -1,6 +1,6 @@
 # Noor Events: 3D event planner (practice)
 
-ഒരു event-ന്റെ setup 3D-യിൽ കാണാനുള്ള പേജ്: Wedding, Ramadan. വിലകൾ ഇതിൽ ഇല്ല.
+ഒരു event-ന്റെ setup 3D-യിൽ കാണാനുള്ള പേജ്: Wedding, Ramadan, Corporate, Majlis. വിലകൾ ഇതിൽ ഇല്ല.
 
 ## ഓടിക്കാൻ
 ```powershell
@@ -16,6 +16,7 @@ python -m http.server 5520
 | `app.js` | ബട്ടണുകൾ |
 | `scene.js` | 3D ഹാൾ, camera, premium അലങ്കാരം |
 | `sets.js` | Wedding-ന്റെ kosha, വധൂവരന്മാർ; Ramadan പീരങ്കി; ഈന്തപ്പനകൾ |
+| `halls.js` | Corporate stage, LED screen; Majlis കൂടാരം, ബുഖൂർ |
 
 ## പരിശീലനം
 1. `sets.js`-ൽ `petalsPink` നിറങ്ങൾ മാറ്റൂ.

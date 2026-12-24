@@ -4,6 +4,8 @@ const MAX = 1500;
 const TEXT = {
   wedding: { times: ['Sunset', 'Night'], moment: 'Grand entrance' },
   ramadan: { times: ['Iftar, sunset', 'Ghabga, night'], moment: 'Fire the iftar cannon' },
+  corporate: { times: ['Afternoon', 'Evening'], moment: 'Launch countdown' },
+  majlis: { times: ['Sunset', 'Night'], moment: 'Welcome with gahwa' },
 };
 
 const $ = id => document.getElementById(id);
@@ -60,6 +62,8 @@ function setOccasion(id) {
   document.querySelectorAll('[data-occasion]').forEach(b => b.setAttribute('aria-pressed', b.dataset.occasion === id));
   document.querySelectorAll('[data-time]').forEach((b, i) => { b.textContent = TEXT[id].times[i]; });
   $('moment').textContent = TEXT[id].moment;
+  $('slider').min = Math.min(...PACKAGES[id].map(p => p.min));
+  $('range').textContent = `${$('slider').min} to ${MAX} guests`;
   drawPackages();
   drawExtras();
   setGuests(state.guests);
@@ -91,6 +95,19 @@ document.addEventListener('click', e => {
 });
 $('slider').addEventListener('input', e => setGuests(Number(e.target.value)));
 $('guests').addEventListener('change', e => setGuests(Number(e.target.value)));
+// ഫോണിൽ keyboard വരുമ്പോൾ: ഹാൾ ചെറുതാക്കി, നമ്പർ അതിന് തൊട്ടുതാഴെ കൊണ്ടുവരുന്നു
+$('guests').addEventListener('focus', e => {
+  const input = e.target;
+  document.querySelector('.app').classList.add('typing');
+  setTimeout(() => {
+    input.select(); // പുതിയ നമ്പർ പഴയതിന്റെ സ്ഥാനത്ത് വരും
+    if (matchMedia('(max-width: 699px)').matches) {
+      scrollBy(0, input.getBoundingClientRect().top - document.querySelector('.stage').offsetHeight - 40);
+    }
+  }, 300);
+});
+$('guests').addEventListener('blur', () => document.querySelector('.app').classList.remove('typing'));
+$('guests').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
 $('tableService').addEventListener('change', e => { state.tableService = e.target.checked; update(); });
 $('extras').addEventListener('change', e => {
   e.target.checked ? state.extras.add(e.target.value) : state.extras.delete(e.target.value);

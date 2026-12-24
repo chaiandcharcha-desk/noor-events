@@ -252,6 +252,7 @@ export function createPalms(kit) {
     return g;
   });
   return {
+    show(on) { palms.forEach(p => { p.visible = on; }); },
     layout(W, D) {
       palms.forEach((p, i) => p.position.set((i % 2 ? 1 : -1) * (W / 2 + 3), 0, (Math.floor(i / 2) - 1) * D * 0.38 - 2));
     },
