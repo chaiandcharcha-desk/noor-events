@@ -22,9 +22,18 @@ button:disabled { cursor: not-allowed; }
 #scene canvas { display: block; }
 #scene p { padding: 45% 24px; text-align: center; }
 
-.brand { position: absolute; top: 10px; left: 14px; pointer-events: none; text-shadow: 0 1px 8px #000; }
-.brand strong { display: block; font: 600 1.35rem var(--display); color: var(--brass); }
-.brand span { font-size: .68rem; color: var(--soft); }
+/* തലക്കെട്ട്: മുകളിൽ നടുവിൽ. പിന്നിലെ ഇരുണ്ട നിഴൽ ചന്ദ്രന്റെ മുന്നിലും വായിക്കാൻ സഹായിക്കുന്നു */
+.brand { position: absolute; top: 0; left: 0; right: 0; padding: 10px 12px 30px; text-align: center; pointer-events: none; background: linear-gradient(#0a081a 0%, rgba(10,8,26,.93) 62%, rgba(10,8,26,0)); }
+.star { display: flex; justify-content: center; align-items: center; gap: 10px; }
+.star::before, .star::after { content: ''; width: 64px; height: 1px; background: linear-gradient(90deg, transparent, var(--brass)); }
+.star::after { scale: -1 1; }
+.star svg { width: 15px; height: 15px; fill: var(--brass); }
+.name { display: inline-block; font: 700 clamp(2rem, 9vw, 2.9rem)/1.15 var(--display); letter-spacing: .03em; color: transparent;
+  background: linear-gradient(105deg, #b98a3a 0%, #f3d592 30%, #fff6d8 45%, #e2bb72 60%, #b98a3a 100%) 0 0 / 220% 100%;
+  -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 2px 6px rgba(0,0,0,.85));
+  animation: shine 2.6s ease-out both; }
+@keyframes shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .name { animation: none; } }
 
 .views { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .seg { display: flex; background: rgba(16,13,36,.78); border: 1px solid var(--line); border-radius: 99px; padding: 3px; backdrop-filter: blur(8px); }
@@ -101,5 +110,5 @@ input[role="switch"]:disabled { opacity: .6; cursor: default; }
   .views { bottom: 16px; left: 16px; right: 16px; justify-content: center; }
   .seg button { padding: 7px 14px; font-size: .8rem; }
   .hint { bottom: 76px; }
-  .brand { left: 20px; top: 16px; }
+  .brand { padding-top: 16px; }
 }
