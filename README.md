@@ -1,6 +1,6 @@
 # Noor Events: 3D event planner (practice)
 
-ഒരു event-ന്റെ setup 3D-യിൽ കാണാനുള്ള പേജ്: Wedding, Ramadan, Corporate, Majlis. വിലകൾ ഇതിൽ ഇല്ല.
+ഒരു event-ന്റെ setup 3D-യിൽ കാണാനുള്ള പേജ്: Wedding, Ramadan, Corporate, Majlis, Create your own. വിലകൾ ഇതിൽ ഇല്ല.
 
 ## ഓടിക്കാൻ
 ```powershell

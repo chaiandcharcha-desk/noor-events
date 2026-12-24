@@ -1,0 +1,20 @@
+.ghost { border: 1px solid var(--brass); border-radius: 99px; background: rgba(16,13,36,.78); color: var(--brass); font-weight: 700; font-size: .75rem; padding: 7px 12px; }
+
+.moods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mood { border: 2px solid transparent; border-radius: 14px; padding: 26px 4px 6px; font: 600 1rem var(--display); color: #fff; text-shadow: 0 1px 6px #000; }
+.mood[aria-pressed="true"] { border-color: var(--ivory); box-shadow: 0 0 0 3px rgba(226,187,114,.45); }
+
+.how { color: var(--soft); font-size: .75rem; margin: -6px 0 6px; }
+.group { margin-bottom: 8px; }
+.group h3 { font: 700 .75rem var(--body); color: var(--soft); margin-bottom: 4px; }
+.chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+/* touch-action: none → വിരൽ കൊണ്ട് വലിക്കുമ്പോൾ പേജ് scroll ആകാതിരിക്കാൻ */
+.chip { touch-action: none; user-select: none; display: grid; justify-items: center; gap: 2px; padding: 8px 2px; border: 1px solid var(--line); border-radius: 12px; background: none; font-size: .68rem; line-height: 1.2; }
+.chip i { font-style: normal; font-size: 1.5rem; line-height: 1.2; }
+.chip[aria-pressed="true"] { border-color: var(--brass); background: rgba(226,187,114,.18); }
+
+.ghost-chip { position: fixed; z-index: 10; pointer-events: none; translate: -50% -110%; font-size: 3rem; filter: drop-shadow(0 6px 10px #000); }
+.stage.dropping { outline: 3px dashed var(--brass); outline-offset: -6px; }
+
+#count { float: right; }
+.text { width: 100%; background: none; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; font-size: 1rem; }

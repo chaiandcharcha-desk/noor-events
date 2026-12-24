@@ -116,7 +116,9 @@ $('extras').addEventListener('change', e => {
 });
 $('scene').addEventListener('pointerdown', () => $('hint').classList.add('gone'));
 
-setOccasion(state.occasion);
+// create.html-ൽ നിന്ന് തിരിച്ചുവരുമ്പോൾ തൊട്ട ഹാൾ തന്നെ തുറക്കുന്നു
+const wanted = new URLSearchParams(location.search).get('hall');
+setOccasion(Object.hasOwn(TEXT, wanted) ? wanted : state.occasion);
 try {
   const { createHall } = await import('./scene.js');
   hall = createHall($('scene'));

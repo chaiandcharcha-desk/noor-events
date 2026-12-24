@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noor Events: create your own</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="create.css">
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  } }
+  </script>
+</head>
+<body>
+  <main class="app">
+    <section class="stage" aria-label="3D view of your event hall">
+      <div id="scene"></div>
+      <h1 class="brand"><span class="name">Noor Events</span></h1>
+      <div class="views">
+        <button type="button" id="surprise" class="ghost">&#x1F3B2; Surprise me</button>
+        <button type="button" id="celebrate" class="moment">&#x1F389; Celebrate</button>
+        <button type="button" id="save" class="ghost">&#x1F4F7; Save picture</button>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <nav class="occasions" aria-label="Occasion">
+        <a href="./?hall=wedding">Wedding</a>
+        <a href="./?hall=ramadan">Ramadan</a>
+        <a href="./?hall=corporate">Corporate</a>
+        <a href="./?hall=majlis">Majlis</a>
+        <a href="create.html" aria-current="page">Create</a>
+      </nav>
+      <div class="block">
+        <h2>Pick a mood</h2>
+        <div id="moods" class="moods"></div>
+      </div>
+      <div class="block">
+        <h2>Make it yours</h2>
+        <p class="how">Drag onto the hall, or just tap.</p>
+        <div id="tray"></div>
+      </div>
+      <div class="block">
+        <h2>Guests <output id="count"></output></h2>
+        <input id="slider" type="range" min="30" max="1500" step="10" aria-label="Number of guests">
+      </div>
+      <div class="block">
+        <h2>Name on stage</h2>
+        <input id="name" class="text" maxlength="28" placeholder="Optional" autocomplete="off">
+      </div>
+      <div class="total">
+        <button type="button" class="whatsapp">WhatsApp for details <small>+973 0000 0000</small></button>
+      </div>
+    </aside>
+  </main>
+  <script src="contact.js"></script>
+  <script type="module" src="create.js"></script>
+</body>
+</html>

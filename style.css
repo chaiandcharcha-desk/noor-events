@@ -56,9 +56,9 @@ button:disabled { cursor: not-allowed; }
 @media (prefers-reduced-motion: reduce) { .hint span { animation: none; } }
 
 .panel { background: var(--panel); padding: 14px 16px 0; }
-.occasions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 6px; }
-.occasions button { background: none; border: 1px solid var(--line); border-radius: 10px; padding: 7px 2px; font-size: .75rem; }
-.occasions button[aria-pressed="true"] { background: var(--brass); color: var(--night); font-weight: 700; }
+.occasions { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 6px; }
+.occasions button, .occasions a { background: none; border: 1px solid var(--line); border-radius: 10px; padding: 7px 0; font-size: .7rem; text-align: center; color: inherit; text-decoration: none; }
+.occasions [aria-pressed="true"], .occasions [aria-current="page"] { background: var(--brass); color: var(--night); font-weight: 700; }
 .occasions button:disabled { opacity: .35; }
 
 .block { padding: 14px 0; border-bottom: 1px solid var(--line); }
@@ -92,6 +92,8 @@ input[role="switch"]:checked::after { transform: translateX(18px); }
 
 .total { position: sticky; bottom: 0; background: var(--panel); margin: 0 -16px; padding: 10px 16px 12px; border-top: 1px solid var(--line); text-align: center; }
 .total small { display: block; color: var(--soft); font-size: .75rem; }
+.whatsapp { display: block; width: 100%; margin-top: 8px; border: 0; border-radius: 99px; background: #25d366; color: #06301a; font-weight: 700; font-size: .8rem; padding: 7px 10px; }
+.whatsapp small, .total .whatsapp small { display: inline; margin-left: 6px; color: #06301a; font-weight: 600; }
 .moment { border: 1px solid var(--brass); border-radius: 99px; background: linear-gradient(135deg, #f3d592, #c99a45); color: var(--night); font-weight: 700; font-size: .75rem; padding: 7px 14px; }
 input[role="switch"]:disabled { opacity: .6; cursor: default; }
 
