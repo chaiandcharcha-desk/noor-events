@@ -26,6 +26,9 @@ const TRAY = [
 ];
 
 const state = { mood: 'gold', stage: 'arch', seating: 'round', decor: new Set(), food: new Set(['gahwa']), guests: 150, name: '' };
+// മറ്റ് ഹാളിൽ തിരഞ്ഞെടുത്ത എണ്ണം (slider-ന്റെ പരിധിക്കുള്ളിൽ)
+const asked = Number(new URLSearchParams(location.search).get('guests'));
+if (asked) state.guests = Math.min(1500, Math.max(30, Math.round(asked)));
 const $ = id => document.getElementById(id);
 const hall = createHall($('scene'));
 
@@ -44,6 +47,10 @@ function update() {
   });
   $('slider').value = state.guests;
   $('count').textContent = state.guests;
+  $('banner').textContent = state.name; // ഫോണിലും വ്യക്തമായി വായിക്കാൻ
+  document.querySelectorAll('.occasions a[href^="./"]').forEach(a => {
+    a.href = `./?hall=${a.textContent.toLowerCase()}&guests=${state.guests}`;
+  });
 }
 
 function pickMood(id) {
@@ -126,9 +133,6 @@ $('surprise').addEventListener('click', () => {
     food: new Set(some('food')),
   });
   update();
-});
-$('save').addEventListener('click', () => {
-  Object.assign(document.createElement('a'), { href: hall.picture(), download: 'noor-events-hall.png' }).click();
 });
 
 pickMood('gold');

@@ -37,6 +37,7 @@ function drawExtras() {
 let hall = null;
 function update() {
   $('guests').value = $('slider').value = state.guests;
+  document.querySelector('.occasions a').href = `create.html?guests=${state.guests}`; // Create-ലേക്ക് എണ്ണം കൂടെ പോകുന്നു
   const n = level();
   $('levelName').textContent = ['', 'Classic', 'Elegant', 'Premium', 'Grand', 'Royal', 'Royal'][n] + ' setup';
   $('dots').innerHTML = [1, 2, 3, 4, 5, 6].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('');
@@ -117,7 +118,9 @@ $('extras').addEventListener('change', e => {
 $('scene').addEventListener('pointerdown', () => $('hint').classList.add('gone'));
 
 // create.html-ൽ നിന്ന് തിരിച്ചുവരുമ്പോൾ തൊട്ട ഹാൾ തന്നെ തുറക്കുന്നു
-const wanted = new URLSearchParams(location.search).get('hall');
+const query = new URLSearchParams(location.search);
+const wanted = query.get('hall');
+state.guests = Number(query.get('guests')) || state.guests;
 setOccasion(Object.hasOwn(TEXT, wanted) ? wanted : state.occasion);
 try {
   const { createHall } = await import('./scene.js');

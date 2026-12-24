@@ -744,11 +744,5 @@ export function createHall(box) {
     home();
     rest();
   }
-  // ഹാളിന്റെ ചിത്രം: വരച്ച ഉടൻ തന്നെ canvas-ൽ നിന്ന് എടുക്കണം
-  function picture() {
-    renderer.render(scene, camera);
-    return renderer.domElement.toDataURL('image/png');
-  }
-
-  return { update, look, turn, moment, spot, picture };
+  return { update, look, turn, moment, spot };
 }
