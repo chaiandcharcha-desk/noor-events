@@ -1,0 +1,97 @@
+/* DESIGN TOKENS: റമദാൻ രാത്രി: ആഴമുള്ള നീല, വിളക്കിന്റെ സ്വർണ്ണം. */
+:root {
+  --night: #100d24;
+  --panel: #17132f;
+  --brass: #e2bb72;
+  --ivory: #f6efe0;
+  --soft: rgba(246, 239, 224, .66);
+  --line: rgba(226, 187, 114, .25);
+  --display: 'Cormorant Garamond', Georgia, serif;
+  --body: 'Manrope', system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--night); color: var(--ivory); font: 14px/1.5 var(--body); font-variant-numeric: lining-nums; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+/* ഫോൺ ആദ്യം: ഹാൾ മുകളിൽ ഉറച്ചുനിൽക്കും, options താഴെ നീങ്ങും */
+.stage { position: sticky; top: 0; z-index: 2; height: 50vh; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--night); }
+#scene { position: absolute; inset: 0; touch-action: none; }
+#scene canvas { display: block; }
+#scene p { padding: 45% 24px; text-align: center; }
+
+.brand { position: absolute; top: 10px; left: 14px; pointer-events: none; text-shadow: 0 1px 8px #000; }
+.brand strong { display: block; font: 600 1.35rem var(--display); color: var(--brass); }
+.brand span { font-size: .68rem; color: var(--soft); }
+
+.views { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.seg { display: flex; background: rgba(16,13,36,.78); border: 1px solid var(--line); border-radius: 99px; padding: 3px; backdrop-filter: blur(8px); }
+.seg button { background: none; border: 0; border-radius: 99px; padding: 5px 10px; font-size: .72rem; }
+.seg button[aria-pressed="true"] { background: var(--brass); color: var(--night); font-weight: 700; }
+
+/* "തിരിക്കാം" എന്ന് കണ്ടാൽ തന്നെ അറിയാൻ */
+.turn { position: absolute; top: 50%; translate: 0 -50%; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--brass); background: rgba(16,13,36,.7); color: var(--brass); font-size: 1.6rem; line-height: 1; }
+.turn.left { left: 10px; }
+.turn.right { right: 10px; }
+.turn:hover { background: var(--brass); color: var(--night); }
+.hint { position: absolute; left: 50%; bottom: 96px; translate: -50% 0; white-space: nowrap; pointer-events: none; background: rgba(16,13,36,.82); border: 1px solid var(--line); border-radius: 99px; padding: 6px 16px; font-weight: 600; font-size: .8rem; transition: opacity .6s; }
+.hint span { display: inline-block; animation: swipe 1.8s ease-in-out infinite; }
+@keyframes swipe { 0%, 100% { transform: translateX(-7px) rotate(-12deg); } 50% { transform: translateX(7px) rotate(12deg); } }
+.hint.gone { opacity: 0; }
+.level { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 2px; }
+.level b { font: 600 1.5rem var(--display); color: var(--ivory); min-width: 9ch; }
+#dots i { display: inline-block; width: 9px; height: 9px; margin: 0 3px; rotate: 45deg; border: 1px solid var(--brass); transition: background .4s; }
+#dots i.on { background: var(--brass); }
+@media (prefers-reduced-motion: reduce) { .hint span { animation: none; } }
+
+.panel { background: var(--panel); padding: 14px 16px 0; }
+.occasions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 6px; }
+.occasions button { background: none; border: 1px solid var(--line); border-radius: 10px; padding: 7px 2px; font-size: .75rem; }
+.occasions button[aria-pressed="true"] { background: var(--brass); color: var(--night); font-weight: 700; }
+.occasions button:disabled { opacity: .35; }
+
+.block { padding: 14px 0; border-bottom: 1px solid var(--line); }
+h2 { font: 600 1.25rem var(--display); color: var(--brass); margin-bottom: 8px; }
+
+.count { display: flex; align-items: center; justify-content: space-between; }
+#guests { width: 4.5ch; background: none; border: 0; text-align: center; font: 500 3.4rem/1 var(--display); }
+.round { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--brass); background: none; color: var(--brass); font-size: 1.3rem; }
+.round:active { transform: scale(.92); }
+#slider { width: 100%; accent-color: var(--brass); }
+
+.toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; cursor: pointer; }
+.toggle-row b { display: block; font-weight: 600; }
+.toggle-row small { display: block; color: var(--soft); font-size: .75rem; }
+.tag { font-size: .72rem; color: var(--brass); border: 1px solid var(--line); border-radius: 99px; padding: 2px 10px; }
+
+/* checkbox-നെ switch ആക്കുന്നു */
+input[role="switch"] { appearance: none; flex: none; width: 42px; height: 24px; border-radius: 99px; background: #3a345c; position: relative; cursor: pointer; transition: background .25s; }
+input[role="switch"]::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--ivory); transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
+input[role="switch"]:checked { background: var(--brass); }
+input[role="switch"]:checked::after { transform: translateX(18px); }
+
+.pack { display: grid; grid-template-columns: 1fr auto; width: 100%; text-align: left; border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; margin-bottom: 6px; background: none; transition: background .3s, border-color .3s; }
+.pack b { font: 600 1.15rem var(--display); }
+.pack span { color: var(--brass); font-size: .7rem; align-self: center; }
+.pack small { grid-column: 1 / -1; color: var(--soft); font-size: .72rem; }
+.pack .items { display: none; }
+.pack[aria-pressed="true"] { border-color: var(--brass); background: rgba(226,187,114,.14); }
+.pack[aria-pressed="true"] .items { display: block; color: var(--ivory); }
+
+.total { position: sticky; bottom: 0; background: var(--panel); margin: 0 -16px; padding: 10px 16px 12px; border-top: 1px solid var(--line); text-align: center; }
+.total small { display: block; color: var(--soft); font-size: .75rem; }
+.moment { border: 1px solid var(--brass); border-radius: 99px; background: linear-gradient(135deg, #f3d592, #c99a45); color: var(--night); font-weight: 700; font-size: .75rem; padding: 7px 14px; }
+input[role="switch"]:disabled { opacity: .6; cursor: default; }
+
+/* computer: ഇടതുവശത്ത് options, വലതുവശത്ത് വലിയ ഹാൾ. എല്ലാം ഒറ്റ സ്ക്രീനിൽ. */
+@media (min-width: 700px) {
+  .app { display: grid; grid-template-columns: 320px 1fr; grid-template-rows: 100vh; }
+  .panel { grid-column: 1; grid-row: 1; overflow-y: auto; border-right: 1px solid var(--line); }
+  .stage { grid-column: 2; grid-row: 1; position: relative; height: 100vh; border: 0; }
+  .views { bottom: 16px; left: 16px; right: 16px; justify-content: center; }
+  .seg button { padding: 7px 14px; font-size: .8rem; }
+  .hint { bottom: 76px; }
+  .brand { left: 20px; top: 16px; }
+}

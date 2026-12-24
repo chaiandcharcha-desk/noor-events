@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noor Events: see your celebration in 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Three.js = browser-ൽ 3D വരയ്ക്കാനുള്ള library (internet വേണം) -->
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  } }
+  </script>
+</head>
+<body>
+  <main class="app">
+    <section class="stage" aria-label="3D view of your event hall">
+      <div id="scene"></div>
+      <div class="brand"><strong>Noor Events</strong><span>Practice project. Nothing is sent.</span></div>
+      <div class="views">
+        <div class="seg" role="group" aria-label="Time of evening">
+          <button type="button" data-time="iftar" aria-pressed="false">Iftar, sunset</button>
+          <button type="button" data-time="ghabga" aria-pressed="true">Ghabga, night</button>
+        </div>
+        <button type="button" id="moment" class="moment"></button>
+      </div>
+      <button type="button" class="turn left" data-turn="-1" aria-label="Turn the hall left">&#x21BA;</button>
+      <button type="button" class="turn right" data-turn="1" aria-label="Turn the hall right">&#x21BB;</button>
+      <p id="hint" class="hint"><span aria-hidden="true">&#x1F446;</span> Drag to turn 360&deg;</p>
+    </section>
+
+    <aside class="panel">
+      <nav class="occasions" aria-label="Occasion">
+        <button type="button" data-occasion="wedding">Wedding</button>
+        <button type="button" data-occasion="ramadan">Ramadan</button>
+        <button type="button" disabled>Corporate</button>
+        <button type="button" disabled>Majlis</button>
+      </nav>
+
+      <div class="block">
+        <h2>Guests</h2>
+        <div class="count">
+          <button type="button" class="round" data-add="-10" aria-label="10 fewer">−</button>
+          <input id="guests" inputmode="numeric" aria-label="Number of guests">
+          <button type="button" class="round" data-add="10" aria-label="10 more">+</button>
+        </div>
+        <input id="slider" type="range" min="50" max="1500" step="10" aria-label="Number of guests">
+      </div>
+
+      <div class="block">
+        <h2>Package</h2>
+        <div id="package"></div>
+      </div>
+
+      <div class="block">
+        <h2>Serving</h2>
+        <div class="toggle-row"><span><b>Buffet</b><small>Set up for every event</small></span><span class="tag">Standard</span></div>
+        <label class="toggle-row">
+          <span><b>Table service</b><small>Waiters serve every table.</small></span>
+          <input id="tableService" type="checkbox" role="switch">
+        </label>
+      </div>
+
+      <div class="block">
+        <h2>Live stations and service</h2>
+        <div id="extras"></div>
+      </div>
+
+      <div class="total" aria-live="polite">
+        <div class="level"><b id="levelName"></b><span id="dots" aria-hidden="true"></span></div>
+        <small id="summary"></small>
+      </div>
+    </aside>
+  </main>
+
+  <script src="data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
